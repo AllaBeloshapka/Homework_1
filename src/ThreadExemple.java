@@ -1,20 +1,32 @@
-public class ThreadX {
+public class ThreadExemple {
 
     public static void main(String[] args) {
 
-        System.out.println("Start!");
-
-        // 1. Последовательно (без потоков)
+        // Последовательно
+        long startTime = System.currentTimeMillis();
         SequentialSum.calculate();
+        long endTime = System.currentTimeMillis();
+        System.out.println("Sequential time: " + (endTime - startTime) + " ms");
 
-        // 2. Параллельно (с потоками)
-        MyTread thread1 = new MyTread("Task-1");
-        MyTread thread2 = new MyTread("Task-2");
+        // Параллельно
+        long parallelStart = System.currentTimeMillis();
 
-        thread1.start();
-        thread2.start();
+        MyTread t1 = new MyTread("Task-1", 1, 500_000);
+        MyTread t2 = new MyTread("Task-2", 500_001, 1_000_000);
 
-        System.out.println("Finish!");
+        t1.start();
+        t2.start();
+
+        try {
+            t1.join();
+            t2.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        long parallelEnd = System.currentTimeMillis();
+        System.out.println("Parallel time: " + (parallelEnd - parallelStart) + " ms");
     }
 }
+
 
